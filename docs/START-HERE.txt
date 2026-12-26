@@ -1,0 +1,57 @@
+课间岛  ·  Recess Island
+离线使用说明  /  Quick start
+
+中文
+━━━━
+
+1. 把压缩包完整解压到固定的本地文件夹。双击 Recess-Island.html，
+   用 Edge 或 Chrome 打开即可。无需安装、登录或连接网络。
+   如果拿到的是单个 HTML 文件，直接放到固定位置再打开。
+
+2. 点右上角的全屏图标，选择游戏、人数和难度，再点「开始游戏」。
+   默认静音。点扬声器开启音效，点月亮切换夜间模式。
+   屏幕太高时，在「设置」打开「菜单放在屏幕下方」。
+
+3. 触摸或用鼠标点击、拖动。键盘可用 Tab 选择按钮，Enter 确认。
+   游戏时按 P 或 Esc 暂停，也可使用底部操作栏。
+   同时拖动需要多点触控。单点屏幕可以玩轮流操作的五子棋和翻翻乐。
+   双人键位见每款游戏的开始页面。
+
+4. 旧设备先在「性能分级」选择「轻量」。
+   如果动画卡顿，在「设置」把运行画质调到「省电」。
+   需要自动退出无人操作的游戏时，可设置 3、5 或 10 分钟。
+
+5. 成绩保存在本机浏览器，按游戏、人数和难度分开统计。
+   不记录姓名或学号。共用同一浏览器的人可以查看或清空成绩。
+   移动文件、切换浏览器、升级或清理数据前，请先在「成绩簿」导出。
+   在新位置打开后选择「恢复」，选取备份并确认。恢复会替换现有成绩。
+   无痕模式、禁用存储或学校还原系统可能导致成绩无法长期保留。
+
+English
+━━━━━━━
+
+1. Extract the ZIP to a permanent local folder. Open Recess-Island.html in
+   Edge or Chrome. No installation, sign-in or network is needed. If you
+   downloaded the HTML file alone, save it in a permanent folder first.
+
+2. Select EN in the top bar. Choose fullscreen, pick a game and press Play.
+   Sound starts muted. Use the speaker for audio and the moon for dark mode.
+   In Settings, choose "Place menus at the bottom" for high wall displays.
+
+3. Tap or drag with a finger or mouse. Use Tab and Enter for menus. During
+   a game, use P, Esc or the bottom controls to pause. Simultaneous play
+   requires multi-touch. Five in a Row and Reef Pairs work in turns on a
+   single-touch screen. The start screen lists each game's keyboard controls.
+
+4. On older devices, select Light under Performance. If animation stutters,
+   use Settings to set graphics to Low. An optional inactivity timeout of
+   3, 5 or 10 minutes returns the screen to the lobby.
+
+5. Scores stay in this browser, grouped by game, mode and difficulty.
+   No names or student IDs are recorded. Anyone sharing this browser can
+   view or clear results. Export from Scores before moving the file, changing
+   browsers, updating or clearing data. In the new copy, choose Restore and
+   confirm. A restore replaces existing scores. Private browsing, blocked
+   storage and school reset software may prevent long-term retention.
+
+Gary_6Stones

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#abed72"/><stop offset="1" stop-color="#53c894"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+  <path d="M0 172Q39 164 86 204Q126 154 182 224H0ZM480 112Q410 112 402 169Q355 153 328 224H480Z" fill="#169e73" opacity=".52"/>
+  <g stroke="#754230" stroke-width="6">
+    <g transform="translate(187 85) rotate(-19)">
+      <path d="M0-16Q5-44-3-52" stroke="#6e4033" stroke-width="9"/>
+      <path d="M2-40Q14-71 43-59Q34-33 2-40Z" fill="#41bd50"/>
+      <path d="M0-28C56-61 67 26 19 47Q10 51 0 45Q-21 54-39 28C-71-22-33-46 0-28Z" fill="#fa5845"/>
+      <path d="M-30 1Q-31-13-19-17" stroke="#ffb490" stroke-width="8"/>
+    </g>
+    <g transform="translate(293 99)">
+      <circle r="45" fill="#ffae32"/>
+      <path d="M-8-44Q-39-76-60-52Q-34-32-8-44ZM-7-44Q2-66 30-61Q27-32-7-44" fill="#209f63"/>
+      <path d="M-31-4Q-29-19-18-22" stroke="#ffeb87" stroke-width="8"/>
+      <circle cx="23" cy="6" r="4" fill="#f3722c" stroke="none"/>
+      <circle cx="12" cy="15" r="3" fill="#f3722c" stroke="none"/>
+    </g>
+    <path d="M142 127L157 183Q162 199 184 199H296Q318 199 323 183L338 127Z" fill="#d67a34"/>
+    <path d="M165 138L179 183H301L316 138" fill="#ffb445" stroke="none"/>
+    <path d="M185 151L192 183M221 150L224 183M259 150L256 183M295 151L288 183" stroke="#c36a2a" stroke-width="10"/>
+    <rect x="128" y="118" width="224" height="29" rx="13" fill="#ffca56"/>
+    <path d="M148 128H277" stroke="#ffeb9f" stroke-width="6"/>
+  </g>
+  <path d="M98 118Q64 107 66 77Q94 77 98 118M392 127Q387 90 423 79Q422 119 392 127" fill="#21895d"/>
+  <path d="M105 77l-8-23m20 16 2-39M363 95l15-23m-3 36 18-12" stroke="#ffffbd" stroke-width="7"/>
+  <use xlink:href="#star" transform="translate(359 40)"/>
+  <use xlink:href="#star" transform="translate(105 168) scale(.78)"/>
+</svg>

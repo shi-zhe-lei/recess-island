@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#ffcd56"/><stop offset="1" stop-color="#ff8642"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <path id="seven" d="M-44-59H44L44-34Q5 6 4 61H-32Q-31 15 6-30H-44Z"/>
+    <path id="plus" d="M-36-13H-14V-36H14V-13H36V13H14V36H-14V13H-36Z"/>
+    <path id="five" d="M-38-59H33V-31H-12L-13-15C19-27 46-9 46 21C46 65-11 79-47 50L-33 27C-4 46 15 36 12 19Q10 3-18 14L-42 7Z"/>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+  <g fill="#e85a3f" opacity=".45">
+    <circle cx="55" cy="63" r="5"/><circle cx="103" cy="177" r="8"/><circle cx="385" cy="183" r="4"/>
+    <path d="M34 130l14-10 9 16-14 10zM286 25l14-10 9 16-14 10z" fill="#fff"/>
+  </g>
+  <g stroke="#ae442f" stroke-width="8">
+    <g transform="translate(141 113) rotate(-12)">
+      <use xlink:href="#seven" y="10" fill="#eb6540"/>
+      <use xlink:href="#seven" fill="url(#white)"/>
+      <path d="M-31-49h54" stroke="white" stroke-width="6"/>
+    </g>
+    <g transform="translate(241 111) rotate(-6) scale(.9)">
+      <use xlink:href="#plus" y="7" fill="#0064a9" stroke="#16457c"/>
+      <use xlink:href="#plus" fill="#42d9ff" stroke="#16457c"/>
+      <path d="M-25-4h19v-19" stroke="#a6f5ff" stroke-width="5"/>
+    </g>
+    <g transform="translate(338 100) rotate(11)">
+      <use xlink:href="#five" y="9" fill="#de5940"/>
+      <use xlink:href="#five" fill="url(#white)"/>
+      <path d="M-25-49h47" stroke="white" stroke-width="6"/>
+    </g>
+  </g>
+  <path d="M74 123l-18 1m19-17-24-9m31-6L68 77M398 126l20-9m-11 23 17 3" stroke="#fff2c7" stroke-width="7"/>
+  <use xlink:href="#star" transform="translate(209 49) scale(1.06)"/>
+  <use xlink:href="#star" transform="translate(292 178) scale(.75)"/>
+  <use xlink:href="#star" transform="translate(69 174) scale(.6)"/>
+</svg>

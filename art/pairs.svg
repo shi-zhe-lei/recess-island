@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#b2acff"/><stop offset="1" stop-color="#7775ec"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <rect id="card" x="-56" y="-70" width="112" height="140" rx="18"/>
+    <g id="fish" stroke="#86354c" stroke-width="4.5">
+      <path d="M-25 6Q-44-14-39 10Q-34 22-20 18L-10 29M23 8Q43-14 39 10Q34 22 20 18L11 29" fill="#ff674f"/>
+      <path d="M-25 1C-44-3-45-25-31-31L-26-17L-18-26Q-6-14-17-3ZM25 1C44-3 45-25 31-31L26-17L18-26Q6-14 17-3Z" fill="#ff7961"/>
+      <ellipse cy="7" rx="28" ry="19" fill="#ff6546"/>
+      <path d="M-10 3v3M10 3v3M-4 11Q0 15 4 11" stroke="#532949" stroke-width="4"/>
+    </g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+  <g opacity=".47" fill="#684ccc">
+    <circle cx="84" cy="52" r="16"/><circle cx="414" cy="172" r="23"/><circle cx="68" cy="156" r="7"/>
+  </g>
+  <g stroke="#483792" stroke-width="6">
+    <g transform="translate(163 122) rotate(-20)">
+      <use xlink:href="#card" y="8" fill="#5840a6"/>
+      <use xlink:href="#card" fill="#edfaff"/>
+      <rect x="-46" y="-60" width="92" height="120" rx="11" stroke="none" fill="#37bafa"/>
+      <path d="M-19-16C-21-45 23-44 23-20Q23-7 11-1Q0 4 0 14M0 33v2" stroke="#f8fcff" stroke-width="16"/>
+    </g>
+    <g transform="translate(317 121) rotate(19)">
+      <use xlink:href="#card" y="8" fill="#5840a6"/>
+      <use xlink:href="#card" fill="#fffdeb"/>
+      <rect x="-46" y="-60" width="92" height="120" rx="11" stroke="none" fill="#ffbaa0"/>
+      <use xlink:href="#fish" transform="scale(.87)"/>
+    </g>
+    <g transform="translate(240 104) rotate(-4)">
+      <use xlink:href="#card" y="8" fill="#5840a6"/>
+      <use xlink:href="#card" fill="#fffbf7"/>
+      <rect x="-46" y="-60" width="92" height="120" rx="11" stroke="none" fill="#ffcf64"/>
+      <use xlink:href="#fish"/>
+    </g>
+  </g>
+  <path d="M111 87l-15-6m13 21H82M369 60l9-12m1 28 21-10" stroke="#fff3aa" stroke-width="6"/>
+  <use xlink:href="#star" transform="translate(190 33) scale(.78)"/>
+  <use xlink:href="#star" transform="translate(385 172) scale(1.1)"/>
+  <use xlink:href="#star" transform="translate(71 131) scale(.5)"/>
+</svg>

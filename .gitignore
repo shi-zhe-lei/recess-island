@@ -1,0 +1,15 @@
+/dist/
+/.cache/
+/test-results/
+.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.log
+*.tmp
+.venv/
+node_modules/
+.env
+.env.*
+.vscode/
+.idea/

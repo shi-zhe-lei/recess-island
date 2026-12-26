@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#2676d5"/><stop offset="1" stop-color="#123ea0"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <radialGradient id="lime" cx=".36" cy=".21" r=".8"><stop stop-color="#c2ff8a"/><stop offset="1" stop-color="#18dcb6"/></radialGradient><radialGradient id="red" cx=".36" cy=".21" r=".8"><stop stop-color="#ffba99"/><stop offset="1" stop-color="#ff5268"/></radialGradient><radialGradient id="sun" cx=".36" cy=".21" r=".8"><stop stop-color="#fff693"/><stop offset="1" stop-color="#ffab00"/></radialGradient><radialGradient id="blue" cx=".36" cy=".21" r=".8"><stop stop-color="#98ecff"/><stop offset="1" stop-color="#13a6ff"/></radialGradient>
+    <g id="orb">
+      <circle cy="5" r="35" fill="#172c80" opacity=".7"/>
+      <circle r="34" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+      <path d="M-20-11Q-16-19-9-20" stroke="white" stroke-width="8"/>
+      <path d="M6 25Q14 24 18 20" stroke="white" stroke-width="4" opacity=".56"/>
+    </g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+
+
+  <use xlink:href="#orb" x="76" y="53" fill="url(#lime)"/>
+  <use xlink:href="#orb" x="105" y="165" fill="url(#red)"/>
+  <use xlink:href="#orb" x="163" y="107" fill="url(#sun)"/>
+  <use xlink:href="#orb" x="202" y="171" fill="url(#sun)"/>
+  <use xlink:href="#orb" x="279" y="149" fill="url(#sun)"/>
+  <use xlink:href="#orb" x="319" y="83" fill="url(#sun)"/>
+  <use xlink:href="#orb" x="177" y="30" fill="url(#blue)"/>
+  <use xlink:href="#orb" x="246" y="70" fill="url(#red)"/>
+  <use xlink:href="#orb" x="354" y="170" fill="url(#lime)"/>
+  <use xlink:href="#orb" x="408" y="105" fill="url(#blue)"/>
+  <path d="M163 107L202 171L279 149L319 83" stroke="#fffbe2" stroke-width="11"/>
+  <g fill="#fffbe2"><circle cx="163" cy="107" r="9"/><circle cx="202" cy="171" r="9"/><circle cx="279" cy="149" r="9"/><circle cx="319" cy="83" r="9"/></g>
+  <use xlink:href="#star" transform="translate(117 90) scale(.72)"/>
+  <use xlink:href="#star" transform="translate(303 22) scale(.79)"/>
+  <use xlink:href="#star" transform="translate(301 191) scale(.79)"/>
+</svg>

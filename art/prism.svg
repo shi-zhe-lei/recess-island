@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#5d39b4"/><stop offset="1" stop-color="#281b58"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <g id="brick"><rect width="46" height="27" rx="6" stroke="#291652" stroke-width="3"/><path d="M7 6H38" stroke="#fff" stroke-width="5" opacity=".48"/><path d="M5 21H41" stroke="#251948" stroke-width="5" opacity=".19"/></g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+  <use xlink:href="#brick" x="62" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="114" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="166" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="218" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="270" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="322" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="374" y="26" fill="#f2618b"/>
+  <use xlink:href="#brick" x="62" y="58" fill="#ffab43"/>
+  <use xlink:href="#brick" x="114" y="58" fill="#ffab43"/>
+  <use xlink:href="#brick" x="166" y="58" fill="#ffab43"/>
+
+  <use xlink:href="#brick" x="270" y="58" fill="#ffab43"/>
+  <use xlink:href="#brick" x="322" y="58" fill="#ffab43"/>
+  <use xlink:href="#brick" x="374" y="58" fill="#ffab43"/>
+  <use xlink:href="#brick" x="62" y="90" fill="#60d99f"/>
+  <use xlink:href="#brick" x="114" y="90" fill="#60d99f"/>
+
+
+
+  <use xlink:href="#brick" x="322" y="90" fill="#60d99f"/>
+  <use xlink:href="#brick" x="374" y="90" fill="#60d99f"/>
+  <path d="M192 188L244 79L332 152" stroke="#d9d7ff" stroke-width="4" stroke-dasharray="8 14"/>
+  <path d="M240 90L221 54L250 70L271 47L267 73L302 87L267 101L260 129Z" fill="#ffdf69"/>
+  <path d="M257 100L317 126L301 159Z" fill="#fff0a4"/>
+  <circle cx="309" cy="143" r="21" fill="url(#white)" stroke="#8e61e1" stroke-width="5"/>
+  <rect x="128" y="175" width="148" height="30" rx="15" fill="#39ccff" stroke="#181d54" stroke-width="6"/>
+  <path d="M149 184H249" stroke="#adfdff" stroke-width="6"/>
+  <use xlink:href="#star" transform="translate(85 158) scale(.75)"/>
+  <use xlink:href="#star" transform="translate(384 180)"/>
+</svg>

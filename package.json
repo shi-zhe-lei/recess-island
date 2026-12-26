@@ -1,0 +1,11 @@
+{
+  "name": "recess-island",
+  "version": "1.0.0",
+  "description": "课间岛 · Offline classroom games for touchscreens, keyboards and mice",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs",
+    "build": "node tools/build.cjs"
+  }
+}

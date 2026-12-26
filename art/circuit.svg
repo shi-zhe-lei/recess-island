@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#297592"/><stop offset="1" stop-color="#164263"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <path id="wire" d="M-8 74H85V173H133V125H220M255 125H346V184H393V78H489"/>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="48" height="48"><circle r="3" cx="36" cy="30" fill="white"/></pattern>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+
+  <rect width="480" height="224" fill="url(#grid)" opacity=".32"/>
+  <g stroke="#133955" stroke-width="23">
+    <use xlink:href="#wire" y="4"/>
+  </g>
+  <use xlink:href="#wire" stroke="#ffb629" stroke-width="16"/>
+  <use xlink:href="#wire" stroke="#fff388" stroke-width="7"/>
+  <g transform="translate(240 112)" stroke-width="6" stroke="#503544">
+    <circle r="98" fill="#ffc239" opacity=".12" stroke="none"/>
+    <circle r="80" fill="#ffe65a" opacity=".28" stroke="none"/>
+    <path d="M-26 39C-28 12-60 14-60-26A60 60 0 0 1 60-26C60 14 28 12 26 39Z" fill="#ffcf33"/>
+    <path d="M-42-25Q-42-49-19-60" stroke="#fff6bb" stroke-width="11"/>
+    <path d="M-9 35L-22-15L0 0L22-15L9 35" stroke="#ab5e23"/>
+    <path d="M-19 65Q0 102 19 65" fill="#3964a3"/>
+    <rect x="-28" y="34" width="56" height="36" rx="8" fill="#bce4ff"/>
+    <path d="M-26 50H27"/>
+  </g>
+  <path d="M157 67l-27-13m33-10-14-21m163 24 20-24m-10 43 30-15" stroke="#ffea83" stroke-width="8"/>
+  <circle cx="84" cy="174" r="13" fill="#fff387" stroke="#ff9525" stroke-width="7"/>
+  <circle cx="393" cy="78" r="13" fill="#fff387" stroke="#ff9525" stroke-width="7"/>
+</svg>
