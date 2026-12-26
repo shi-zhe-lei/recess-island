@@ -1,7 +1,7 @@
 /* Pure rules, also exercised from Node without a browser. */
 (function (root) {
   'use strict';
-  const R = root.Island = { games: {}, art: root.IslandArt || {} };
+  const R = root.Island = { release: '1.1.0', games: {}, art: root.IslandArt || {} };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rand = n => Math.floor(Math.random() * n);
   function shuffled(items) {

@@ -1,6 +1,7 @@
 (function (R) {
   'use strict';
   const paths = {
+    cube: '<path d="M12 2 2.8 7v10L12 22l9.2-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9.2 5.1"/>',
     play: '<path fill="currentColor" d="M6 4.5Q6 2 8.3 3.3L20 10.5Q22 12 20 13.5L8.3 20.7Q6 22 6 19.5Z"/>',
     pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',

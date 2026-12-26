@@ -3,6 +3,34 @@
   // Category filters and CPU/GPU cost are separate from game difficulty.
   const catalog = [
     {
+      id: 'coast', spatial: true, cat: 'arcade', tier: 3, unit: 'points', timed: true,
+      name: ['环岛飞驰', 'Coast Rally'],
+      detail: ['沿海岸公路行驶 50 秒。每秒得 5 分，收集金币再得 20 分。避开路障和货车，碰撞 3 次就会提前结束。',
+        'Race the coast for 50 seconds. Earn 5 points per second and 20 per coin. Dodge barriers and trucks. Three crashes end your run.'],
+      hint: ['点按或拖到左、中、右车道 · A D 或 ← →', 'Tap or drag to any of three lanes · A D or ← →']
+    },
+    {
+      id: 'golf', spatial: true, cat: 'arcade', tier: 3, unit: 'points', duo: true,
+      name: ['海岛高尔夫', 'Island Golf'],
+      detail: ['共 3 洞，每洞最多打 7 杆。按住球场向目标方向拖，拖得越远力度越大。第 1 杆进洞得 7 分，每多 1 杆少 1 分。双人轮流挑战同一球道。',
+        'Play three holes with up to seven shots each. Drag toward the target. Longer drags hit harder. A hole in one earns 7 points, then 1 less for each extra shot. Take turns in a duel.'],
+      hint: ['向目标拖动后松手 · ← → 瞄准，↑ ↓ 力度，空格击球', 'Drag toward the target · ← → aim, ↑ ↓ power, Space to hit']
+    },
+    {
+      id: 'four', boardMatch: true, cat: 'puzzle', tier: 1, unit: 'match', duo: true, fixedDuo: true,
+      name: ['珊瑚四连棋', 'Reef Four'],
+      detail: ['选择一列，棋子会落到底。先横、竖或斜连四颗即获胜。蓝队先手，可以和电脑或同学对弈。',
+        'Choose a column to drop a piece. Make four in a row horizontally, vertically or diagonally. Blue starts. Play the computer or a friend.'],
+      hint: ['点按一列 · 数字 1–7 或 ← → 选择，空格落子', 'Tap a column · 1–7 to drop, or ← → and Space']
+    },
+    {
+      id: 'flight', spatial: true, cat: 'arcade', tier: 3, unit: 'points', timed: true,
+      name: ['云海穿环', 'Cloud Pilot'],
+      detail: ['驾驶小飞机飞过 16 道圆环。机身中心穿环得 10 分，连续命中每次加 2 分，最多每环 20 分。错过一环会重置连击。',
+        'Guide your plane through 16 hoops. Pass the center of the plane through a hoop for 10 points. A streak adds 2 per hit, up to 20. A miss resets the streak.'],
+      hint: ['按住拖动，控制左右和高度 · WASD 或方向键', 'Drag to steer and change height · WASD or arrows']
+    },
+    {
       id: 'math', cat: 'puzzle', tier: 1, duo: true, unit: 'points', timed: true,
       name: ['闪算对决', 'Math Dash'],
       detail: ['45 秒内选出正确答案。答对得 10 分，答错会停顿一下。双人用同一套题，各自作答。',
@@ -35,7 +63,38 @@
       hint: ['按住左右拖动 · A D 或 ← →', 'Drag sideways · A D or ← →']
     },
     {
-      id: 'five', cat: 'puzzle', tier: 1, duo: true, unit: 'match', fixedDuo: true,
+      id: 'bowl', spatial: true, cat: 'arcade', tier: 3, unit: 'points', duo: true,
+      name: ['星港保龄球', 'Star Bowling'],
+      detail: ['共 3 轮，每轮有两次机会击倒 10 个球瓶。按住球道左右瞄准，松手出球。每瓶 1 分，一次全倒直接结束本轮。双人轮流投球。',
+        'Three frames, up to two rolls per frame. Drag sideways to aim and release to bowl. Each fallen pin scores 1. A strike ends the frame. Players alternate frames.'],
+      hint: ['左右拖动瞄准，松手出球 · ← → 调方向，空格出球', 'Drag sideways and release · ← → aim, Space to roll']
+    },
+    {
+      id: 'sudoku', cat: 'puzzle', tier: 1, unit: 'time', lower: true,
+      name: ['口袋数独', 'Pocket Sudoku'],
+      detail: ['填满所有空格，每行、每列、每个粗框内的数字都不能重复。填错加 5 秒，使用提示加 30 秒。用时越短越好。',
+        'Fill the grid without repeating a number in any row, column or outlined box. Mistakes add 5 seconds. A hint adds 30 seconds. Lower times win.'],
+      hint: ['点格子再选数字 · 方向键移动，数字键填写', 'Tap a cell then a number · Arrows to move, digits to fill'],
+      levels: [['4 × 4', '6 × 6', '9 × 9'], ['4 × 4', '6 × 6', '9 × 9']]
+    },
+    {
+      id: 'marble', spatial: true, cat: 'arcade', tier: 3, unit: 'time', lower: true,
+      name: ['滚珠浮岛', 'Marble Isles'],
+      detail: ['控制滚珠在浮岛上移动，收齐所有水晶，再停到终点旗帜旁。掉落后回到最近的安全位置，罚时 3 秒。注意惯性，转弯前先松手减速。',
+        'Roll across the floating islands, collect every crystal and reach the flag. Falling costs 3 seconds and returns you to safe ground. Release to slow down before turns.'],
+      hint: ['按住任意位置拖动摇杆，松手减速 · WASD 或方向键', 'Drag from anywhere to steer, release to brake · WASD or arrows']
+    },
+    {
+      id: 'numbers', cat: 'speed', tier: 1, unit: 'points', timed: true, duo: true,
+      name: ['数字寻踪', 'Number Rush'],
+      detail: ['30 秒内从 1 开始按顺序点数字。点对得 1 分，点错会短暂停顿。点完一盘会自动换盘。双人使用相同的排列。',
+        'Tap numbers in order from 1 for 30 seconds. Each correct tap scores 1 and a mistake costs time. Each new grid has the same layout for both players.'],
+      hint: ['点按数字 · 方向键移动，空格确认', 'Tap the numbers · Arrows to move, Space to select'],
+      versus: ['各点一侧 · 左 WASD 和 F，右方向键和回车', 'Tap your side · Left WASD and F, right arrows and Enter'],
+      levels: [['3 × 3', '4 × 4', '5 × 5'], ['3 × 3', '4 × 4', '5 × 5']]
+    },
+    {
+      id: 'five', boardMatch: true, cat: 'puzzle', tier: 1, duo: true, unit: 'match', fixedDuo: true,
       name: ['五子棋', 'Five in a Row'],
       detail: ['黑棋先手。横、竖或斜向连成至少五子即获胜。单人与电脑对弈，双人轮流落子。棋盘下满未分胜负则和棋。',
         'Black starts. Connect at least five stones horizontally, vertically or diagonally. Play the computer or take turns with a friend. A full board without a win is a draw.'],
@@ -64,6 +123,35 @@
       hint: ['点按信号区 · 空格键', 'Tap the signal area · Space'],
       versus: ['各点一侧 · 左 F  /  右 J', 'Tap your side · Left F  /  Right J'],
       levels: [['3 轮', '5 轮', '9 轮'], ['3 rounds', '5 rounds', '9 rounds']]
+    },
+    {
+      id: 'cubes', spatial: true, cat: 'puzzle', tier: 2, unit: 'points',
+      name: ['积木侦探', 'Cube Count'],
+      detail: ['转动视角，数清所有积木，包括被遮住的积木。每一摞都有支撑，没有悬空或缺层。共 8 题，每题答对得 10 分。',
+        'Rotate the model and count every cube, including hidden ones. Stacks have no gaps or floating cubes. Answer eight questions for 10 points each.'],
+      hint: ['拖动旋转，点选答案 · 方向键旋转，1–4 作答', 'Drag to rotate, tap to answer · Arrows to rotate, 1–4 to answer']
+    },
+    {
+      id: 'dash', cat: 'speed', tier: 2, unit: 'points', timed: true, duo: true,
+      name: ['海滩跨栏', 'Beach Hurdles'],
+      detail: ['小海鸥会自动跑步。看准时机起跳，40 秒内每越过一道栏得 5 分，撞栏会短暂停顿。双人两边的栏架顺序相同。',
+        'Your gull runs automatically. Jump over hurdles for 5 points each in 40 seconds. A collision briefly stuns you. Both players face the same hurdles.'],
+      hint: ['点按跳跃 · 空格或 ↑', 'Tap to jump · Space or ↑'],
+      versus: ['各点一侧起跳 · 左 F，右 J', 'Tap your side to jump · Left F, right J']
+    },
+    {
+      id: 'dock', cat: 'puzzle', tier: 1, unit: 'moves', lower: true,
+      name: ['港口搬箱', 'Dock Crates'],
+      detail: ['把所有木箱推到圆形标记上。每次只能推一个箱子，不能拉。每移动一格算一步，可撤销或重置本关。',
+        'Push each crate onto a circular dock mark. Move one crate at a time. You cannot pull. Each step counts. Undo moves or reset the board at any time.'],
+      hint: ['滑动或点方向盘 · WASD 或方向键，Z 撤销，R 重置', 'Swipe or use the pad · WASD or arrows, Z undo, R reset']
+    },
+    {
+      id: 'echo', cat: 'puzzle', tier: 1, unit: 'points',
+      name: ['节奏回声', 'Echo Keys'],
+      detail: ['先看图案依次亮起，再按相同顺序点一遍。每轮多一个音，完整复现得 10 分，点错或完成 15 轮就结束。静音也能玩。',
+        'Watch the symbols light up, then repeat the order. Each round adds a note and earns 10 points. Play until a mistake or round 15. Sound is optional.'],
+      hint: ['等「轮到你」后点按 · 数字 1–4', 'Wait for “Your turn” and tap · Keys 1–4']
     },
     {
       id: 'maze', cat: 'puzzle', tier: 2, unit: 'time', lower: true,

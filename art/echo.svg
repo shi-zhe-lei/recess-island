@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#eb63b7"/><stop offset="1" stop-color="#623bbc"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <g transform="translate(242 111) rotate(-8) scale(.82)" stroke="#1d2b60">
+    <rect x="-117" y="-96" width="234" height="202" rx="31" fill="#8459d4" stroke-width="7"/>
+    <rect x="-117" y="-103" width="234" height="198" rx="31" fill="#302970" stroke-width="7"/>
+    <g transform="translate(-52 -47)">
+      <rect x="-49" y="-41" width="98" height="82" rx="16" fill="#268dff" stroke-width="5"/>
+      <circle r="24" fill="#fff6bc" stroke="none"/>
+    </g><g transform="translate(52 -47)">
+      <rect x="-49" y="-41" width="98" height="82" rx="16" fill="#fa4565" stroke-width="5"/>
+      <path d="M0-26L27 21H-27Z" fill="#fff6bc" stroke="none"/>
+    </g><g transform="translate(-52 39)">
+      <rect x="-49" y="-41" width="98" height="82" rx="16" fill="#14c48b" stroke-width="5"/>
+      <path d="M0-29L29 0L0 29L-29 0Z" fill="#fff6bc" stroke="none"/>
+    </g><g transform="translate(52 39)">
+      <rect x="-49" y="-41" width="98" height="82" rx="16" fill="#9d5ce4" stroke-width="5"/>
+      <path d="M0-30L8-10L31-8L14 7L19 27L0 16L-19 27L-14 7L-31-8L-8-10Z" fill="#fff6bc" stroke="none"/>
+    </g>
+  </g>
+  <g stroke="#422666" stroke-width="5" fill="#ffe15a">
+    <path d="M62 98V51L116 32V79C116 109 78 105 83 86Q86 77 104 76V56L75 65V104Q75 124 52 124Q30 119 40 105Q46 96 62 98Z"/>
+    <path d="M401 143V87Q441 95 438 128Q428 107 413 111V151Q408 177 380 169Q360 160 375 147Q386 140 401 143Z"/>
+  </g>
+  <use xlink:href="#star" transform="translate(105 171) "/><use xlink:href="#star" transform="translate(355 42) "/><use xlink:href="#star" transform="translate(432 72) scale(.7)"/>
+</svg>

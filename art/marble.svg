@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#38c0de"/><stop offset="1" stop-color="#6ff0d3"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <radialGradient id="red" cx=".38" cy=".2" r=".9"><stop stop-color="#ff9b66"/><stop offset=".46" stop-color="#fb5043"/><stop offset="1" stop-color="#c5083c"/></radialGradient><path id="cloud" d="M-57 10C-67-5-44-19-29-14C-17-38 22-36 27-12Q48-18 49-6Q68-7 63 10Z" fill="#fff" opacity=".81"/>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <use xlink:href="#cloud" transform="translate(404 99) "/><use xlink:href="#cloud" transform="translate(71 112) scale(1.22)"/>
+  <g stroke="#194460" stroke-width="6">
+    <path d="M55 145L245 75L428 130V161L245 224L55 177Z" fill="#ab5e33"/>
+    <path d="M245 224V189L428 130V161Z" fill="#804631"/>
+    <path d="M55 145L245 75L428 130V145L245 207L55 160Z" fill="#5bba37"/>
+    <path d="M55 145L245 75L428 130L245 192Z" fill="#a5e837"/>
+  </g>
+  <path d="M120 123L245 159L305 138L186 99ZM245 191L304 171L183 134L120 159Z" fill="#77ce42" opacity=".9"/>
+  <ellipse cx="215" cy="140" rx="84" ry="18" fill="#2b883c"/>
+  <g transform="translate(208 89) rotate(-21)" stroke="#62263e">
+    <circle r="69" fill="url(#red)" stroke-width="7"/>
+    <path d="M-65-4Q0 33 65-4M-32-60Q21-10-14 64" stroke="#ffdc84" stroke-width="10"/>
+    <path d="M-53-26Q-44-44-26-51" stroke="white" stroke-width="11"/>
+    <circle cx="-12" cy="-53" r="5" fill="#fff7c9" stroke="none"/>
+  </g>
+  <g transform="translate(339 93) rotate(10)" stroke="#14587b" stroke-width="4">
+    <path d="M0 38L-32-12L-14-34H14L32-12Z" fill="#60e8ff"/>
+    <path d="M-30-12H30L0 38Z" fill="#019bdc"/>
+    <path d="M0 32L-10-10L10-10Z" fill="#aafffb" stroke="none"/>
+    <path d="M-17-19L-10-26" stroke="white" stroke-width="5"/>
+  </g>
+  <use xlink:href="#star" transform="translate(109 86) "/><use xlink:href="#star" transform="translate(372 45) scale(.8)"/>
+</svg>

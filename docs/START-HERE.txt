@@ -1,5 +1,5 @@
 课间岛  ·  Recess Island
-离线使用说明  /  Quick start
+离线使用说明  /  Quick start    v1.1.0
 
 中文
 ━━━━
@@ -8,23 +8,26 @@
    用 Edge 或 Chrome 打开即可。无需安装、登录或连接网络。
    如果拿到的是单个 HTML 文件，直接放到固定位置再打开。
 
-2. 点右上角的全屏图标，选择游戏、人数和难度，再点「开始游戏」。
+2. 共 24 款，点「3D」查看 6 款立体游戏，点「双人同屏」查看 11 款双人游戏。
+   点全屏图标，选择游戏、人数和难度，再点「开始游戏」。
    默认静音。点扬声器开启音效，点月亮切换夜间模式。
    屏幕太高时，在「设置」打开「菜单放在屏幕下方」。
 
 3. 触摸或用鼠标点击、拖动。键盘可用 Tab 选择按钮，Enter 确认。
    游戏时按 P 或 Esc 暂停，也可使用底部操作栏。
-   同时拖动需要多点触控。单点屏幕可以玩轮流操作的五子棋和翻翻乐。
-   双人键位见每款游戏的开始页面。
+   同时拖动需要多点触控。单点屏幕可轮流玩五子棋、四连棋、翻翻乐、
+   海岛高尔夫或星港保龄球。双人键位见每款游戏的开始页面。
 
-4. 旧设备先在「性能分级」选择「轻量」。
+4. 旧设备先在「性能分级」选择「轻量」。若想试 3D，可选「标准」
+   分级的「积木侦探」。不能用 WebGL 时，游戏会自动改用软件绘制。
    如果动画卡顿，在「设置」把运行画质调到「省电」。
    需要自动退出无人操作的游戏时，可设置 3、5 或 10 分钟。
 
 5. 成绩保存在本机浏览器，按游戏、人数和难度分开统计。
    不记录姓名或学号。共用同一浏览器的人可以查看或清空成绩。
    移动文件、切换浏览器、升级或清理数据前，请先在「成绩簿」导出。
-   在新位置打开后选择「恢复」，选取备份并确认。恢复会替换现有成绩。
+   从 v1.0 升级时，关闭旧页面，沿用原文件名、文件夹和浏览器。
+   若需要恢复，选择「恢复」，选取备份并确认。恢复会替换现有成绩。
    无痕模式、禁用存储或学校还原系统可能导致成绩无法长期保留。
 
 English
@@ -34,24 +37,31 @@ English
    Edge or Chrome. No installation, sign-in or network is needed. If you
    downloaded the HTML file alone, save it in a permanent folder first.
 
-2. Select EN in the top bar. Choose fullscreen, pick a game and press Play.
+2. Select EN in the top bar. There are 24 games. Select 3D to see six
+   spatial games or Two players to find all 11 games for two people.
+   Choose fullscreen, pick a game and press Play.
    Sound starts muted. Use the speaker for audio and the moon for dark mode.
    In Settings, choose "Place menus at the bottom" for high wall displays.
 
 3. Tap or drag with a finger or mouse. Use Tab and Enter for menus. During
    a game, use P, Esc or the bottom controls to pause. Simultaneous play
-   requires multi-touch. Five in a Row and Reef Pairs work in turns on a
-   single-touch screen. The start screen lists each game's keyboard controls.
+   requires multi-touch. On a single-touch screen, take turns in Five in a
+   Row, Reef Four, Reef Pairs, Island Golf or Star Bowling. Each game
+   lists its keyboard controls before play.
 
-4. On older devices, select Light under Performance. If animation stutters,
-   use Settings to set graphics to Low. An optional inactivity timeout of
-   3, 5 or 10 minutes returns the screen to the lobby.
+4. On older devices, select Light under Performance. To try 3D, start with
+   Cube Count in the Standard tier. Software rendering starts automatically
+   if WebGL is unavailable. For smoother play, choose Low graphics in
+   Settings. An optional timeout returns to the lobby after 3, 5 or 10
+   minutes without input.
 
 5. Scores stay in this browser, grouped by game, mode and difficulty.
    No names or student IDs are recorded. Anyone sharing this browser can
    view or clear results. Export from Scores before moving the file, changing
-   browsers, updating or clearing data. In the new copy, choose Restore and
-   confirm. A restore replaces existing scores. Private browsing, blocked
-   storage and school reset software may prevent long-term retention.
+   browsers, updating or clearing data. When upgrading from v1.0, close
+   the old page and keep the same filename, folder and browser. To import
+   a backup, choose Restore and confirm. It replaces existing scores.
+   Private browsing, blocked storage and school reset software may prevent
+   long-term retention.
 
 Gary_6Stones

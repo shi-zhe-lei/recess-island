@@ -60,11 +60,12 @@
     if (persistent && !damaged) {
       try {
         const current = localStorage.getItem(scoreStore);
-        R.book = current ? readBook(JSON.parse(current), catalog) : emptyBook();
+        try { R.book = current ? readBook(JSON.parse(current), catalog) : emptyBook(); }
+        catch (_) { damaged = true; }
       } catch (_) { persistent = false; }
     }
     const best = R.addResult(R.book, meta, mode, level, a, b);
-    if (!damaged) save(scoreStore, R.book);
+    if (persistent && !damaged) save(scoreStore, R.book);
     return best;
   }
   function layoutScale() {
@@ -99,7 +100,8 @@
   }
   function tone(kind = 'tap') {
     if (!R.pref.sound || !audio || audio.state !== 'running') return;
-    const notes = { tap: [480], good: [590, 880], bad: [210, 155], win: [523, 659, 784, 1046], bounce: [330], ready: [720] };
+    const notes = { tap: [480], good: [590, 880], bad: [210, 155], win: [523, 659, 784, 1046], bounce: [330], ready: [720],
+      note0: [392], note1: [494], note2: [587], note3: [784] };
     (notes[kind] || notes.tap).forEach((freq, i) => {
       const oscillator = audio.createOscillator(), gain = audio.createGain();
       const start = audio.currentTime + i * 0.085;
@@ -175,21 +177,27 @@
     </div></header>`;
   }
   const categories = () => [
-    ['all', 'grid', t('全部游戏', 'All games')], ['duo', 'duo', t('双人同屏', 'Two players')],
+    ['all', 'grid', t('全部游戏', 'All games')], ['space', 'cube', '3D'], ['duo', 'duo', t('双人同屏', 'Two players')],
     ['puzzle', 'puzzle', t('益智', 'Puzzles')], ['speed', 'bolt', t('反应', 'Reflexes')], ['arcade', 'arcade', t('街机', 'Arcade')]
   ];
   function visibleGames() {
     return catalog.filter(m =>
       (state.tab !== 'hearts' || R.pref.hearts.includes(m.id)) &&
       (state.tier === 0 || m.tier === state.tier) &&
-      (state.filter === 'all' || m.cat === state.filter || (state.filter === 'duo' && m.duo)));
+      (state.filter === 'all' || m.cat === state.filter || (state.filter === 'duo' && m.duo) ||
+        (state.filter === 'space' && m.spatial)));
   }
-  function banner() {
+  function banner(games) {
+    const count = games.length, duo = games.filter(m => m.duo).length;
+    const summary = count === catalog.length ?
+      t(`${count} 款小游戏，单人闯关或双人同屏。`, `${count} games to play solo or with a classmate.`) :
+      t(`已筛选 ${count} 款，其中 ${duo} 款支持双人同屏。`,
+        `${count} ${count === 1 ? 'game' : 'games'} selected · ${duo} for two players.`);
     return `<section class="banner">
       <img src="${asset('bay')}${R.dark ? '#night' : ''}" alt="" class="bay">
       <div class="welcome">
         <h1>${t('今天玩点什么？', 'What shall we play?')}</h1>
-        <p>${t('一个人闯关，或和同学来场同屏对决。', 'Play solo or challenge a classmate.')}</p>
+        <p>${summary}</p>
         ${button('random', t('随机选一个', 'Surprise me'), 'random', 'shuffle')}
       </div>
     </section>`;
@@ -212,7 +220,7 @@
     const category = categories().find(c => c[0] === meta.cat)[2];
     return `<article class="card">
       <button class="launch" data-do="pick" data-value="${id}">
-        <span class="thumb"><img alt="" draggable="false" src="${asset(id)}"></span>
+        <span class="thumb"><img alt="" draggable="false" src="${asset(id)}">${meta.spatial ? `<span class="spatial-tag">${icon('cube', 16)}3D</span>` : ''}</span>
         <span class="card-content">
           <span class="card-name">${name(id)}</span>
           <span class="meta" data-small="${duo ? t('1–2 人', '1–2P') : t('1 人', '1P')}">${icon(duo ? 'duo' : 'solo', 18)}${duo ? t('1–2 人', '1–2 players') : t('1 人', '1 player')}<i></i>${category}</span>
@@ -236,13 +244,13 @@
       list = blank('filter', t('没有符合条件的游戏', 'No games match'), t('换个分类或性能分级试试。', 'Try a different category or performance tier.'),
         button('resetFilter', t('清除筛选', 'Clear filters'), 'reload', 'primary'));
     }
-    return `${favorites ? `<h1 class="page-title">${t('我的收藏', 'Favorites')}<span>${R.pref.hearts.length}</span></h1>` : banner()}
+    return `${favorites ? `<h1 class="page-title">${t('我的收藏', 'Favorites')}<span>${R.pref.hearts.length}</span></h1>` : banner(games)}
       ${filters()}<div class="shelf">${list}</div>`;
   }
   function render() {
     applyPrefs();
     app.innerHTML = `${header()}<main class="wrap">${warning()}${state.tab === 'scores' ? scores() : gallery()}</main>
-      <footer class="wrap">${icon('lock', 16)}${t('离线可玩 · 成绩仅保存在本机', 'Works offline · Scores stay on this device')}</footer>`;
+      <footer class="wrap">${icon('lock', 16)}<span>${t('离线可玩 · 成绩仅保存在本机', 'Works offline · Scores stay on this device')} · v${R.release} · Gary_6Stones</span></footer>`;
   }
 
   function options(action, values, selected, group) {
@@ -253,8 +261,8 @@
   const tierNotes = () => [
     t('显示所有游戏', 'Show every game'),
     t('棋盘和答题为主，适合较旧的一体机。', 'Mostly static boards and quizzes. Best on older displays.'),
-    t('连续移动或多点连线，适合一般一体机。', 'Moving objects and path drawing for everyday hardware.'),
-    t('高速碰撞和粒子特效，适合较新的一体机。', 'Fast collisions and extra effects for newer hardware.')
+    t('移动、连线和静态 3D 观察，适合一般一体机。', 'Motion, paths and static 3D puzzles for everyday hardware.'),
+    t('3D 场景或高速碰撞，适合较新的一体机。', 'Detailed 3D scenes or fast collisions for newer hardware.')
   ];
   function tiers() {
     dialog(`${closeButton()}${title(t('性能分级', 'Performance tiers'), 'filter')}
@@ -302,7 +310,7 @@
       if (mode === 1) verdict = a > b ? t('胜利', 'Win') : t('惜败', 'Loss');
       else verdict = sideName(a > b ? 0 : 1, meta, mode) + t('胜', ' wins');
     }
-    return meta.id === 'five' ? verdict : `${a} – ${b} · ${verdict}`;
+    return meta.boardMatch ? verdict : `${a} – ${b} · ${verdict}`;
   }
   function pick(update = '') {
     const { id, mode } = state.pick;
@@ -411,6 +419,12 @@
   function redraw(action, value) {
     render();
     if (!action) return;
+    if (action === 'category' || action === 'tiers') {
+      // Changing filters from the bottom of a long shelf should reveal the first match.
+      const bar = app.querySelector('.filters').getBoundingClientRect();
+      const shelf = app.querySelector('.shelf').getBoundingClientRect();
+      if (shelf.top < bar.bottom) window.scrollBy(0,shelf.top-bar.bottom-20);
+    }
     const item = app.querySelector(`[data-do="${action}"]${value ? `[data-value="${value}"]` : ''}`);
     if (item) item.focus({ preventScroll: true });
   }

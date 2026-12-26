@@ -6,12 +6,16 @@ const path = require('node:path');
 const { Script } = require('node:vm');
 const R = require('../src/core.js');
 require('../src/library.js');
+require('../src/puzzles.js');
 R.pref = { lang: 'zh' };
 
 test('every game has local artwork, settings and instructions in both languages', () => {
-  assert.equal(R.catalog.length, 12);
-  assert.equal(new Set(R.catalog.map(m => m.id)).size, 12);
-  assert.equal(R.catalog.filter(m => m.duo).length, 6);
+  assert.equal(R.release, require('../package.json').version);
+  assert.equal(R.catalog.length, 24);
+  assert.equal(new Set(R.catalog.map(m => m.id)).size, 24);
+  assert.equal(R.catalog.filter(m => m.duo).length, 11);
+  assert.equal(R.catalog.filter(m => m.spatial).length, 6);
+  assert.deepEqual([1,2,3].map(n => R.catalog.filter(m => m.tier === n).length), [10,6,8]);
   for (const m of R.catalog) {
     assert.match(m.id, /^[a-z]+$/);
     assert.ok([1, 2, 3].includes(m.tier));
@@ -183,4 +187,104 @@ test('score backup rejects incorrect structure, unsupported combinations and uns
   extra.records['hockey.1.1'].extra = 'not persisted';
   extra.recent[0].device = 'not persisted';
   assert.deepEqual(R.readBook(extra, R.catalog), good);
+});
+
+test('all Sudoku sizes have one solution and consistent rectangular regions', () => {
+  for (let level = 0; level < 3; level++) {
+    for (let sample = 0; sample < 100; sample++) {
+      const {board,solution,n,h,w} = R.sudoku(level);
+      assert.equal(n,[4,6,9][level]);
+      assert.equal(h*w,n);
+      assert.ok(board.filter(v => !v).length >= [7,17,42][level]);
+      assert.equal(R.sudokuCount(board,n),1);
+      assert.equal(R.sudokuCount(solution,n),1);
+      assert.ok(board.every((v,i) => !v || v === solution[i]));
+      for (let k = 0; k < n; k++) {
+        const row = solution.slice(k*n,k*n+n);
+        const col = solution.filter((v,i) => i%n === k);
+        const box = solution.filter((v,i) => R.boxIndex(i,n) === k);
+        for (const group of [row,col,box]) assert.equal(new Set(group).size,n);
+      }
+    }
+  }
+  assert.equal(R.sudokuCount(Array(16).fill(0),4),2);
+  assert.equal(R.sudokuCount(Array(16).fill(1),4),0);
+});
+
+test('spatial questions keep the stack count, answer choices and footprint consistent', () => {
+  for (const level of [0,1,2]) for (let i = 0; i < 1000; i++) {
+    const {cells,total,choices,size} = R.cubeQuestion(level);
+    assert.equal(new Set(cells.map(p => p.x+','+p.z)).size,cells.length);
+    assert.ok(cells.every(p => p.h >= 1 && p.h <= level+2 && Math.max(Math.abs(p.x),Math.abs(p.z)) <= (size-1)/2));
+    assert.equal(total,cells.reduce((a,p) => a+p.h,0));
+    assert.equal(new Set(choices).size,4);
+    assert.ok(choices.includes(total) && choices.every(v => v >= cells.length));
+  }
+});
+
+test('Reef Four enforces gravity, rows and diagonals, then blocks threats without mutating the board', () => {
+  const board = Array(42).fill(0);
+  for (let i = 0; i < 6; i++) {
+    assert.equal(R.landing(board,0),35-i*7);
+    board[35-i*7] = i%2+1;
+  }
+  assert.equal(R.landing(board,0),-1);
+  const line = indices => {
+    board.fill(0); indices.forEach(p => { board[p] = 1; }); return R.fourWin(board,indices[0]);
+  };
+  for (const run of [[0,1,2,3],[0,7,14,21],[10,18,26,34],[6,12,18,24],[41,40,39,38]]) {
+    assert.equal(line(run).length,4);
+  }
+  assert.ok(!line([5,6,7,8]));
+  line([35,36,37]);
+  for (const d of [1,2]) assert.equal(R.fourMove(board,d),38);
+  board[41] = board[34] = board[27] = 2;
+  const original = board.slice();
+  for (const d of [0,1,2]) assert.equal(R.fourMove(board,d),20);
+  assert.deepEqual(board,original);
+  board.fill(1);
+  assert.equal(R.fourMove(board,2),-1);
+});
+
+test('each crate map is solvable by legal individual steps without changing the previous state', () => {
+  const solutions = ['LURRUU','UURUDRDURUULLDDLDDRR','RRUURDULLUDLDLLUURDUULURDRRRR'];
+  solutions.forEach((path,level) => {
+    let board = R.dock(level);
+    assert.ok(!R.dockDone(board));
+    assert.equal(board.crates.length,board.targets.length);
+    for (const k of path) {
+      const original = JSON.stringify(board);
+      const after = R.dockMove(board,'URDL'.indexOf(k));
+      assert.ok(after);
+      assert.equal(JSON.stringify(board),original);
+      assert.ok(after.crates.filter((v,i) => v !== board.crates[i]).length <= 1);
+      assert.equal(new Set([...after.crates,after.player]).size,after.crates.length+1);
+      assert.ok(after.crates.every(v => !after.walls.includes(v)));
+      board = after;
+    }
+    assert.ok(R.dockDone(board));
+  });
+});
+
+test('version 1 records extend to all 99 combinations without adding identifying fields', () => {
+  const archive = R.emptyBook();
+  const add = id => {
+    const m = R.game(id);
+    for (let mode = 1; mode <= (m.duo ? 2 : 1); mode++) {
+      for (let d = 0; d < (mode === 2 && m.fixedDuo ? 1 : 3); d++) {
+        R.addResult(archive,m,mode,d,3,R.isMatch(m,mode) ? 2 : 0);
+      }
+    }
+  };
+  const legacy = ['math','hockey','pairs','orbit','five','fruit','trails','signal','maze','tower','circuit','prism'];
+  legacy.forEach(add);
+  assert.equal(Object.keys(archive.records).length,50);
+  assert.deepEqual(R.readBook(archive,R.catalog),archive);
+  R.catalog.filter(m => !legacy.includes(m.id)).forEach(m => add(m.id));
+  const migrated = R.readBook(JSON.parse(JSON.stringify(archive)),R.catalog);
+  assert.deepEqual(migrated,archive);
+  assert.equal(Object.keys(migrated.records).length,99);
+  assert.equal(migrated.recent.length,60);
+  assert.deepEqual(Object.keys(migrated).sort(),['recent','records','version']);
+  for (const entry of migrated.recent) assert.deepEqual(Object.keys(entry).sort(),['a','b','key']);
 });

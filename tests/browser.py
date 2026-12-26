@@ -26,12 +26,13 @@ def browser_checks(browser, entry):
         return page.locator(f'{prefix}[data-do="{action}"]{option}')
 
     def check_lobby():
-        expect(page.locator(".card")).to_have_count(12)
+        expect(page.locator(".card")).to_have_count(24)
         assert page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.viewport_size
 
     check_lobby()
-    assert page.evaluate("Object.keys(Island.games).length") == 12
+    expect(page.locator("footer")).to_contain_text("Gary_6Stones")
+    assert page.evaluate("Object.keys(Island.games).length") == 24
     assert page.evaluate("Island.pref.sound") is False
     button("sound").click()
     assert page.evaluate("Island.pref.sound") is True
@@ -42,13 +43,21 @@ def browser_checks(browser, entry):
     button("full").click()
     page.wait_for_selector(".ico-full")
     assert not page.evaluate("!!document.fullscreenElement")
-    button("category", "duo").tap()
+    button("category", "space").tap()
     expect(page.locator(".card")).to_have_count(6)
+    expect(page.locator(".spatial-tag")).to_have_count(6)
+    button("tiers").click()
+    button("tier", "2").tap()
+    expect(page.locator(".card-name")).to_have_text("积木侦探")
+    button("tiers").click()
+    button("tier", "0").tap()
+    button("category", "duo").tap()
+    expect(page.locator(".card")).to_have_count(11)
     button("tiers").click()
     button("tier", "3").tap()
-    expect(page.locator(".card")).to_have_count(1)
+    expect(page.locator(".card")).to_have_count(3)
     button("random").click()
-    expect(page.locator("#dialog-title")).to_have_text("海风气垫球")
+    assert page.locator("#dialog-title").inner_text() in {"海风气垫球", "星港保龄球", "海岛高尔夫"}
     expect(button("mode", "2")).to_have_attribute("aria-pressed", "true")
     page.keyboard.press("Escape")
     button("tab", "home", "nav ").click()
@@ -64,6 +73,7 @@ def browser_checks(browser, entry):
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator("footer")).to_contain_text("Gary_6Stones")
     expected = {"lang": "en", "sound": False, "theme": "dark", "quality": 1,
                 "reduced": True, "lowMenu": True, "idle": 5, "hearts": ["hockey"]}
     assert page.evaluate("Island.pref") == expected
@@ -177,6 +187,26 @@ def browser_checks(browser, entry):
     assert checks["left"][2] > checks["left"][0] and checks["right"][0] > checks["right"][2], checks
     dispatch("touchEnd", [])
     leave()
+    begin("numbers", 2)
+    first_numbers = page.evaluate("""() => Array.from(document.querySelectorAll('.rush-grid'), (grid, id) => {
+        const el = Array.from(grid.children).find(b => b.textContent === '1');
+        const r = el.getBoundingClientRect();
+        return {x:r.x+r.width/2, y:r.y+r.height/2, id:id+1};
+    })""")
+    dispatch("touchStart", first_numbers)
+    dispatch("touchEnd", [])
+    expect(page.locator(".rush-num.found")).to_have_count(2)
+    leave()
+    begin("four", 2)
+    for column in [0, 1, 0, 1, 0, 1]:
+        page.locator(".reef-col").nth(column).tap()
+    page.keyboard.press("1")
+    expect(page.locator(".winning")).to_have_count(4)
+    button("review").click()
+    button("pause").click()
+    button("exit").click()
+    page.evaluate("localStorage.removeItem('recess-island:scores:1')")
+    page.reload()
     begin("five", 2)
     squares = page.locator(".five .tile")
     for n in [0,13,1,14,2,15,3,16,4]:
@@ -226,8 +256,9 @@ def browser_checks(browser, entry):
     page.evaluate("localStorage.clear()")
     page.reload()
     results = page.evaluate(DRIVER)
-    assert results["combinations"] == 50
-    assert len({r["key"].split(".")[0] for r in results["completed"]}) == 12
+    assert results["combinations"] == 99
+    assert len(results["completed"]) == 42
+    assert len({r["key"].split(".")[0] for r in results["completed"]}) == 24
     page.reload()
     assert page.evaluate("Island.book.recent") == list(reversed(results["completed"]))
     button("tab", "scores").click()
@@ -235,7 +266,13 @@ def browser_checks(browser, entry):
     expect(page.locator(".result-row")).to_have_count(len(results["completed"]))
     button("lang").click()
     assert not page.evaluate(r"/[\u3400-\u9fff]/u.test(document.querySelector('.results').innerText)")
+    # A damaged value arriving mid-round must survive until an explicit restore.
+    page.evaluate("Island.launch(Island.game('four'), 2, 0)")
     page.evaluate("localStorage.setItem('recess-island:scores:1', '{broken')")
+    for key in "1212121":
+        page.keyboard.press(key)
+    expect(page.locator("#layer .warning")).to_be_visible()
+    assert page.evaluate("localStorage.getItem('recess-island:scores:1')") == "{broken"
     page.reload()
     expect(page.locator(".warning")).to_be_visible()
     assert page.evaluate("localStorage.getItem('recess-island:scores:1')") == "{broken"

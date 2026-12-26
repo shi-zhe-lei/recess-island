@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#1eadf7"/><stop offset="1" stop-color="#83fafa"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <linearGradient id="red" x2=".25" y2="1"><stop stop-color="#ff9455"/><stop offset="1" stop-color="#ec192e"/></linearGradient><linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#167fb0"/><stop offset="1" stop-color="#212f5b"/></linearGradient><path id="cloud" d="M-57 10C-67-5-44-19-29-14C-17-38 22-36 27-12Q48-18 49-6Q68-7 63 10Z" fill="#fff" opacity=".81"/>
+    <g id="tire"><ellipse rx="22" ry="31" fill="#252543"/><ellipse cx="-4" rx="12" ry="19" fill="#9fc6e3" stroke-width="4"/><ellipse cx="-4" rx="5" ry="9" fill="#304672" stroke="none"/></g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <circle cx="360" cy="58" r="40" fill="#ffef96"/>
+  <use xlink:href="#cloud" transform="translate(402 72) scale(.8)"/><use xlink:href="#cloud" transform="translate(93 90) "/>
+  <path d="M0 120Q138 100 302 135T480 126V224H0Z" fill="#31c9d6"/><path d="M34 134h62M382 147h70M7 148h32M321 139h36" stroke="#aefffd" stroke-width="5"/>
+  <path d="M0 169L480 109V224H0Z" fill="#ffefc8"/>
+  <path d="M0 175L480 116V224H0Z" fill="#58648e"/>
+  <path d="M0 207L123 181L0 193ZM395 147L480 129V137ZM166 224L439 176L315 224Z" fill="#a7bad4"/>
+  <g transform="translate(235 115) rotate(-8)" stroke="#172f57" stroke-width="6">
+    <ellipse cx="0" cy="68" rx="157" ry="17" fill="#20375c" stroke="none" opacity=".82"/>
+    <path d="M-166-36H-56V-23H-166ZM-143-22L-129 11H-112L-122-22Z" fill="#32375e"/>
+    <use xlink:href="#tire" transform="translate(107 46) "/>
+    <path d="M-123 42L-135 5Q-134-17-103-22L-64-26L-36-64Q-25-76 30-71Q52-68 72-33L82-14Q126-6 132 15L133 43L118 55L-102 51Z" fill="url(#red)"/>
+    <path d="M-97-12L-66-19L-35-57Q-26-66 29-61Q46-58 66-16Z" fill="url(#glass)"/>
+    <path d="M-12-60L-39-16L-5-18L21-60ZM37-57L15-17H30L47-45Z" fill="#adfbff" stroke="none" opacity=".81"/>
+    <path d="M-120 4L-35 3L-52 23H-107Z" fill="#ffb731" stroke="none"/>
+    <path d="M-27-15L72-15Q99-11 117 5L124 24H-20L-42 3Z" fill="#ff5233" stroke="none"/>
+    <path d="M-9-14H11L45 7H21ZM26-14H40L74 7H57Z" fill="url(#white)" stroke="none"/>
+    <path d="M-10 11L34 13L39 31L-1 28ZM98 12L126 8V25L90 29Z" fill="#fffaab" stroke-width="4.7"/>
+    <path d="M8 38H104L94 54H25Z" fill="#27385f"/>
+    <path d="M-39 54L133 52L120 64H-43Z" fill="#3c5074"/>
+    <use xlink:href="#tire" transform="translate(-110 36) scale(.88)"/><use xlink:href="#tire" transform="translate(-24 46) "/>
+    <path d="M-84-30L-64-32Q-59-31-58-18L-88-15Z" fill="#ff5741" stroke-width="4"/>
+    <path d="M-190 8H-149M-180 26H-161M-182 43H-154" stroke="#fff6cd" stroke-width="7"/>
+  </g>
+  <use xlink:href="#star" transform="translate(77 83) "/><use xlink:href="#star" transform="translate(387 110) scale(.72)"/>
+</svg>

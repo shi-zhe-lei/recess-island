@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#5b80f7"/><stop offset="1" stop-color="#9153df"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <path d="M75 124Q92 42 152 47M353 44Q404 48 412 108M175 178Q236 211 290 175" stroke="#fff6d1" stroke-width="7" stroke-dasharray="7 17"/>
+  <g transform="translate(147 132) rotate(-14)">
+    <rect x="-54" y="-52" width="108" height="116" rx="23" fill="#f57c2d" stroke="#152955" stroke-width="7"/>
+    <rect x="-54" y="-60" width="108" height="112" rx="23" fill="url(#white)" stroke="#152955" stroke-width="7"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="87" font-weight="900" fill="#f57c2d">1</text>
+  </g>
+  <g transform="translate(239 82) rotate(7)">
+    <rect x="-54" y="-52" width="108" height="116" rx="23" fill="#197de0" stroke="#152955" stroke-width="7"/>
+    <rect x="-54" y="-60" width="108" height="112" rx="23" fill="url(#white)" stroke="#152955" stroke-width="7"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="87" font-weight="900" fill="#197de0">2</text>
+  </g>
+  <g transform="translate(332 127) rotate(16)">
+    <rect x="-54" y="-52" width="108" height="116" rx="23" fill="#8953ce" stroke="#152955" stroke-width="7"/>
+    <rect x="-54" y="-60" width="108" height="112" rx="23" fill="url(#white)" stroke="#152955" stroke-width="7"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="87" font-weight="900" fill="#8953ce">3</text>
+  </g>
+  <g transform="translate(195 170) rotate(-26) scale(.88)">
+    <path d="M-15 54L-56 11Q-60-5-44-1L-22 14V-37C-22-56 3-55 3-37V-11Q17-19 23-6Q45-8 46 9L42 54Z" fill="#fff8e6" stroke="#143665" stroke-width="7"/>
+  </g>
+  <use xlink:href="#star" transform="translate(86 78) "/><use xlink:href="#star" transform="translate(304 37) scale(.74)"/><use xlink:href="#star" transform="translate(424 157) "/>
+</svg>

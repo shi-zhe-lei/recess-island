@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#53c3f3"/><stop offset="1" stop-color="#6858d8"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <g id="a"><path d="M0-34L54-8V49L0 77L-54 49V-8Z" fill="#76e9ff" stroke="#1e345e" stroke-width="6"/><path d="M-52-7V48L0 74V20Z" fill="#37acf9"/><path d="M52-7V48L0 74V20Z" fill="#1266ca"/><path d="M-51-7L0 20L51-7M0 21V72" stroke="#1e345e" stroke-width="4.8"/><path d="M-32-7L0-23L21-13" stroke="white" opacity=".57" stroke-width="5"/></g><g id="b"><path d="M0-34L54-8V49L0 77L-54 49V-8Z" fill="#ffee8a" stroke="#1e345e" stroke-width="6"/><path d="M-52-7V48L0 74V20Z" fill="#ffb53d"/><path d="M52-7V48L0 74V20Z" fill="#f3732c"/><path d="M-51-7L0 20L51-7M0 21V72" stroke="#1e345e" stroke-width="4.8"/><path d="M-32-7L0-23L21-13" stroke="white" opacity=".57" stroke-width="5"/></g><g id="c"><path d="M0-34L54-8V49L0 77L-54 49V-8Z" fill="#a3ffe1" stroke="#1e345e" stroke-width="6"/><path d="M-52-7V48L0 74V20Z" fill="#27dc9e"/><path d="M52-7V48L0 74V20Z" fill="#10ac8a"/><path d="M-51-7L0 20L51-7M0 21V72" stroke="#1e345e" stroke-width="4.8"/><path d="M-32-7L0-23L21-13" stroke="white" opacity=".57" stroke-width="5"/></g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <path d="M77 133l140 70q21 12 43 0l146-74" stroke="#fff" stroke-width="5" opacity=".69" stroke-dasharray="13 15"/>
+  <ellipse cx="241" cy="172" rx="136" ry="19" fill="#273fa0" opacity=".37"/>
+  <g transform="translate(240 119) scale(.79)">
+    <use xlink:href="#a" transform="translate(0 -32) "/>
+    <use xlink:href="#b" transform="translate(-57 -2) "/>
+    <use xlink:href="#b" transform="translate(57 -2) "/>
+    <use xlink:href="#a" transform="translate(0 28) "/>
+    <use xlink:href="#c" transform="translate(0 -92) "/>
+  </g>
+  <path d="M127 71l-26 8 7 24M357 99l24-9-9-24" stroke="#fff" stroke-width="7"/>
+  <use xlink:href="#star" transform="translate(152 43) "/><use xlink:href="#star" transform="translate(345 144) scale(.85)"/><use xlink:href="#star" transform="translate(103 133) scale(.6)"/>
+</svg>

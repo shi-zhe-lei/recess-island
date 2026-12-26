@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#22d4c1"/><stop offset="1" stop-color="#2885e2"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <circle id="hole" r="17.7" fill="#e2f5fe" stroke="#1c4084" stroke-width="3.4"/>
+    <linearGradient id="pink" x2=".25" y2="1"><stop stop-color="#ff976a"/><stop offset="1" stop-color="#fc3750"/></linearGradient><linearGradient id="blue" x2=".25" y2="1"><stop stop-color="#69edff"/><stop offset="1" stop-color="#178fea"/></linearGradient>
+    <g id="R"><circle r="18.7" fill="url(#pink)" stroke="#732442" stroke-width="3.7"/><path d="M0-10L10 0L0 10L-10 0Z" stroke="#fffedd" stroke-width="3.2"/></g>
+    <g id="B"><circle r="18.7" fill="url(#blue)" stroke="#162e67" stroke-width="3.7"/><circle r="9.2" stroke="white" stroke-width="3.3"/></g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <path d="M0 197Q67 165 169 181T354 192T480 178V224H0Z" fill="#1765b4"/>
+  <path d="M65 215Q86 188 58 118M68 151Q92 145 92 125M75 177Q41 180 31 149M404 226Q404 152 448 113M422 147L407 123M412 175Q444 180 452 151" stroke="#47e5d7" stroke-width="13"/>
+  <g transform="translate(235 111) rotate(-6) scale(.85)">
+    <rect x="-131" y="-99" width="262" height="206" rx="19" fill="#193478" stroke="#18335f" stroke-width="6"/>
+    <rect x="-127" y="-102" width="254" height="196" rx="19" fill="#416ed1" stroke="#18335f" stroke-width="6"/>
+    <path d="M-109-91H109" stroke="#86cfff" stroke-width="5"/>
+    <use xlink:href="#hole" transform="translate(-90 -63) "/><use xlink:href="#hole" transform="translate(-45 -63) "/><use xlink:href="#hole" transform="translate(0 -63) "/><use xlink:href="#hole" transform="translate(45 -63) "/><use xlink:href="#R" transform="translate(90 -63) "/>
+      <use xlink:href="#hole" transform="translate(-90 -21) "/><use xlink:href="#B" transform="translate(-45 -21) "/><use xlink:href="#hole" transform="translate(0 -21) "/><use xlink:href="#R" transform="translate(45 -21) "/><use xlink:href="#B" transform="translate(90 -21) "/>
+      <use xlink:href="#hole" transform="translate(-90 21) "/><use xlink:href="#hole" transform="translate(-45 21) "/><use xlink:href="#R" transform="translate(0 21) "/><use xlink:href="#B" transform="translate(45 21) "/><use xlink:href="#hole" transform="translate(90 21) "/>
+      <use xlink:href="#hole" transform="translate(-90 63) "/><use xlink:href="#R" transform="translate(-45 63) "/><use xlink:href="#B" transform="translate(0 63) "/><use xlink:href="#B" transform="translate(45 63) "/><use xlink:href="#B" transform="translate(90 63) "/>
+  </g>
+  <use xlink:href="#R" transform="translate(110 79) scale(1.87)"/><use xlink:href="#B" transform="translate(357 154) scale(2.16)"/>
+  <use xlink:href="#star" transform="translate(390 73) "/><use xlink:href="#star" transform="translate(91 136) scale(.71)"/>
+</svg>

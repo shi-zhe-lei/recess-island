@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".28" y2="1"><stop stop-color="#34289e"/><stop offset="1" stop-color="#af51d2"/></linearGradient>
+    <linearGradient id="white" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffeec0"/></linearGradient>
+    <path id="star" d="M0-17Q2-2 13 0Q2 1 0 17Q-2 1-13 0Q-2-2 0-17Z" fill="white"/>
+    <radialGradient id="marble" cx=".32" cy=".21" r=".84"><stop stop-color="#59eaff"/><stop offset=".48" stop-color="#2174fd"/><stop offset=".98" stop-color="#3430ad"/></radialGradient>
+    <g id="pin">
+      <path d="M-21 66C-44 13-22 8-13-21Q-8-34-16-49C-29-86 31-86 16-49Q8-33 13-21C21 8 45 13 21 66Q1 77-21 66Z" fill="url(#white)" stroke="#262350" stroke-width="6"/>
+      <path d="M-11-33Q0-28 11-33L12-24Q0-20-12-24ZM-13-18Q0-13 13-18L17-9Q0-3-17-9Z" fill="#ff3d4c"/>
+      <path d="M14 53Q24 29 12 6" stroke="#cdbddf" stroke-width="7"/>
+    </g>
+  </defs>
+  <path d="M0 0H480V224H0Z" fill="url(#back)"/>
+  <path d="M240 112L37 0H138ZM240 112L201 0H249ZM240 112L328 0H391ZM240 112L480 27V79ZM240 112L480 125V170ZM240 112L405 224H336ZM240 112L240 224H192ZM240 112L100 224H3ZM240 112L0 160V123ZM240 112L0 48V3Z" fill="#fff" opacity=".115"/>
+
+
+  <g opacity=".42" stroke="#ffd4ef" stroke-width="3">
+    <path d="M0 177L196 80M0 121L171 62M480 177L284 80M480 121L309 62"/>
+  </g>
+  <path d="M0 224L160 118H320L480 224Z" fill="#ffbe59"/>
+  <path d="M105 224L197 118M185 224L222 118M295 224L257 118M375 224L280 118" stroke="#ee8a48" stroke-width="7"/>
+  <path d="M0 214L156 114M480 214L324 114" stroke="#75fbff" stroke-width="6"/>
+  <ellipse cx="246" cy="184" rx="161" ry="16" fill="#864579" opacity=".52"/>
+  <use xlink:href="#pin" transform="translate(248 92) rotate(10) scale(.92)"/>
+  <use xlink:href="#pin" transform="translate(182 102) rotate(-20)"/>
+  <use xlink:href="#pin" transform="translate(307 99) rotate(19)"/>
+  <g transform="translate(226 136) rotate(-26)">
+    <circle r="67" fill="url(#marble)" stroke="#182252" stroke-width="7"/>
+    <path d="M-58-14Q-51-46-26-49M-10-54L-5-54" stroke="#c8fdff" stroke-width="8"/>
+    <path d="M-51 26Q-9 75 48 23Q34 58-3 57Q-37 55-51 26Z" fill="#3c5ce6"/>
+    <g fill="#152352" stroke="#618cff" stroke-width="3">
+      <circle cx="-12" cy="-17" r="11"/><circle cx="16" cy="-20" r="11"/><circle cx="4" cy="7" r="11"/>
+    </g>
+  </g>
+  <use xlink:href="#star" transform="translate(375 59) "/><use xlink:href="#star" transform="translate(90 123) scale(.9)"/><use xlink:href="#star" transform="translate(207 29) scale(.7)"/>
+</svg>

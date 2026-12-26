@@ -1,7 +1,8 @@
 {
   "name": "recess-island",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "课间岛 · Offline classroom games for touchscreens, keyboards and mice",
+  "author": "Gary_6Stones",
   "private": true,
   "type": "commonjs",
   "scripts": {

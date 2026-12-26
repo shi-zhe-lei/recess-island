@@ -48,6 +48,7 @@
     const c = R.round = {
       meta, mode, level, stage, time: 0, quality: initialQuality(), update: null, draw: null, keydown: null,
       resize: null, resetInput: null, end, stop, action, pause, on, tap, drag, surface, hud, score, later, tone,
+      cleanup: fn => cleanups.push(fn),
       invalidate: () => { dirty = true; },
       redraw: () => { dirty = true; if (c.draw) c.draw(); },
       keys: (...codes) => codes.some(code => keys.has(code)),
@@ -98,7 +99,7 @@
       canvas.className = 'game-canvas';
       canvas.setAttribute('aria-label', name(id));
       stage.appendChild(canvas);
-      const g = canvas.getContext('2d', { alpha: false });
+      const g = canvas.getContext('2d', { alpha: Boolean(meta.spatial) });
       resizeCanvas = () => {
         const fit = Math.min(stage.clientWidth / width, stage.clientHeight / height);
         if (fit <= 0) return;
@@ -262,14 +263,14 @@
       const match = isMatch(meta, mode);
       const verdict = R.resultText(meta, mode, a, b);
       const won = mode === 2 || !match || a >= b;
-      const heading = match ? (meta.id === 'five' ? verdict : verdict.split(' · ').pop()) :
+      const heading = match ? (meta.boardMatch ? verdict : verdict.split(' · ').pop()) :
         better ? t('新纪录！', 'New best!') : t('本局完成', 'Round complete');
       tone(won ? 'win' : 'bad');
       if (c.draw) c.draw();
       function showResult() {
         if (phase !== 'done') return;
         clearTimeout(wait);
-        const value = meta.id === 'five' ? name(id) : match ? `${a} – ${b}` : verdict;
+        const value = meta.boardMatch ? name(id) : match ? `${a} – ${b}` : verdict;
         dialog(`<div class="medal">${icon(won ? 'trophy' : 'star', 43)}</div>
           <h2 id="dialog-title">${heading}</h2>
           <p class="final-score">${value}</p>
@@ -278,10 +279,10 @@
           ${R.warning()}
           <div class="actions">${button('exit', t('回大厅', 'Lobby'), 'home')}${button('again', t('再来一局', 'Play again'), 'reload', 'primary')}</div>
           <div class="result-extra">${button('change', t('更改玩法', 'Change mode'), 'settings')}
-          ${id === 'five' ? button('review', t('查看棋局', 'View board'), 'grid') : ''}</div>`, 'outcome', () => leave(), '[data-do="again"]');
+          ${meta.boardMatch ? button('review', t('查看棋局', 'View board'), 'grid') : ''}</div>`, 'outcome', () => leave(), '[data-do="again"]');
       }
       c.showResult = showResult;
-      const wait = setTimeout(showResult, id === 'five' ? 1100 : 450);
+      const wait = setTimeout(showResult, meta.boardMatch ? 1100 : 450);
       cleanups.push(() => clearTimeout(wait));
     }
     function suspend() {
@@ -342,7 +343,7 @@
       }
       if (!c.active()) return;
       if (e.target.closest('button') && (k === 'Enter' || k === 'Space')) return;
-      if (/^(Arrow|Key[WASDFJ]|Space|Enter|Digit)/.test(k)) {
+      if (/^(Arrow|Key[WASDFJZR]|Space|Enter|Digit|Backspace|Delete)/.test(k)) {
         e.preventDefault();
         if (document.activeElement !== stage) stage.focus({ preventScroll: true });
         keys.add(k);
